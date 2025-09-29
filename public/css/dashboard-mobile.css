@@ -1,0 +1,521 @@
+/* AMÉLIORATIONS SPÉCIFIQUES POUR LA STRUCTURE MOBILE DU DASHBOARD */
+
+/* Gestion de l'affichage table/cards selon la taille d'écran */
+.desktop-table {
+    display: table;
+}
+
+.mobile-cards {
+    display: none;
+}
+
+/* Cards mobiles pour les ventes récentes */
+.sales-cards {
+    width: 100%;
+}
+
+.sale-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--blue);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sale-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.sale-card:last-child {
+    margin-bottom: 0;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.client-info i {
+    font-size: 18px;
+    margin-right: 8px;
+    color: var(--blue);
+}
+
+.sale-status .status {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+.card-item i {
+    font-size: 16px;
+    margin-right: 8px;
+    color: var(--dark-grey);
+    min-width: 20px;
+}
+
+.card-item .label {
+    color: var(--dark-grey);
+    margin-right: 8px;
+    min-width: 60px;
+}
+
+.card-item .value {
+    color: var(--dark);
+    font-weight: 500;
+}
+
+.card-item.amount .value {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--dark-grey);
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: var(--light-blue);
+}
+
+.empty-state p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Améliorations pour les cartes d'informations sur mobile */
+@media screen and (max-width: 576px) {
+    /* Optimisation des cartes statistiques */
+    #content main .box-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    #content main .box-info li {
+        padding: 20px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    #content main .box-info li .bx {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+        min-width: 60px;
+        flex-shrink: 0;
+    }
+    
+    #content main .box-info li .text {
+        flex: 1;
+        text-align: right;
+        margin-left: 15px;
+    }
+    
+    #content main .box-info li .text h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        line-height: 1.2;
+    }
+    
+    #content main .box-info li .text p {
+        font-size: 13px;
+        color: var(--dark-grey);
+        margin: 0;
+        font-weight: 500;
+    }
+    
+    /* Amélioration du header sur mobile */
+    #content main .head-title {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    #content main .head-title .left {
+        text-align: center;
+    }
+    
+    #content main .head-title .left h1 {
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+    
+    #content main .head-title .left p {
+        font-size: 14px;
+        color: var(--dark-grey);
+        margin-bottom: 10px;
+    }
+    
+    #content main .head-title .btn-download {
+        width: 100%;
+        height: 48px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 12px;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    /* Amélioration de la zone des tableaux sur mobile */
+    #content main .table-data {
+        margin-top: 30px;
+        gap: 20px;
+    }
+    
+    #content main .table-data > div {
+        padding: 20px 15px;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+    
+    /* Section Ventes récentes - Mobile */
+    #content main .table-data .order {
+        width: 100%;
+    }
+    
+    #content main .table-data .order .head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    
+    #content main .table-data .order .head h3 {
+        font-size: 18px;
+        margin: 0;
+    }
+    
+    #content main .table-data .order .head .bx {
+        font-size: 20px;
+        color: var(--dark-grey);
+        margin-left: 10px;
+    }
+    
+    /* Basculement table/cards sur mobile */
+    .desktop-table {
+        display: none !important;
+    }
+    
+    .mobile-cards {
+        display: block !important;
+    }
+    
+    /* Table responsive sur mobile (si nécessaire) */
+    #content main .table-data .order table {
+        font-size: 12px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    #content main .table-data .order table th {
+        background: var(--grey);
+        padding: 12px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    #content main .table-data .order table td {
+        padding: 12px 8px;
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
+    }
+    
+    #content main .table-data .order table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    #content main .table-data .order table tr:hover {
+        background: #f8f9fa;
+    }
+    
+    #content main .table-data .order table tr td:first-child {
+        padding-left: 12px;
+        font-weight: 500;
+    }
+    
+    #content main .table-data .order table tr td .status {
+        font-size: 9px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+    
+    /* Section Alertes Stock - Mobile */
+    #content main .table-data .todo {
+        width: 100%;
+    }
+    
+    #content main .table-data .todo .head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    
+    #content main .table-data .todo .head h3 {
+        font-size: 18px;
+        margin: 0;
+    }
+    
+    #content main .table-data .todo .todo-list li {
+        padding: 15px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--grey);
+        border-left-width: 4px;
+    }
+    
+    /* Améliorations spéciales pour les alertes stock */
+    #content main .table-data .todo .todo-list li.stock-alert-item {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        border-left-color: #fd7238;
+        padding: 18px 15px;
+    }
+    
+    .product-info {
+        display: flex;
+        align-items: center;
+        flex: 1;
+    }
+    
+    .product-info i {
+        font-size: 20px;
+        color: #fd7238;
+        margin-right: 12px;
+    }
+    
+    .product-details {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .product-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--dark);
+        line-height: 1.2;
+    }
+    
+    .stock-info {
+        font-size: 12px;
+        color: #856404;
+        font-weight: 500;
+    }
+    
+    .alert-actions {
+        display: flex;
+        align-items: center;
+    }
+    
+    .urgency-badge i {
+        font-size: 18px;
+    }
+    
+    .urgency-badge .bx-error-circle {
+        color: #dc3545;
+    }
+    
+    .urgency-badge .bx-info-circle {
+        color: #fd7238;
+    }
+    
+    .urgency-badge .bx-time-five {
+        color: #ffc107;
+    }
+    
+    #content main .table-data .todo .todo-list li.no-alerts {
+        background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+        border-left-color: #3c91e6;
+        text-align: center;
+    }
+    
+    .success-state {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+    
+    .success-state i {
+        font-size: 20px;
+        color: #3c91e6;
+    }
+    
+    .success-state p {
+        font-size: 13px;
+        font-weight: 500;
+        margin: 0;
+        color: var(--dark);
+    }
+    
+    #content main .table-data .todo .todo-list li p {
+        font-size: 13px;
+        font-weight: 500;
+        margin: 0;
+        flex: 1;
+    }
+    
+    #content main .table-data .todo .todo-list li .bx {
+        font-size: 16px;
+        color: var(--dark-grey);
+        margin-left: 10px;
+    }
+    
+    #content main .table-data .todo .todo-list li:last-child {
+        margin-bottom: 0;
+    }
+    
+    /* Amélioration de la navigation mobile */
+    #content nav {
+        padding: 0 15px;
+        flex-wrap: nowrap;
+        min-height: 60px;
+    }
+    
+    #content nav .bx.bx-menu {
+        font-size: 24px;
+        margin-right: 15px;
+    }
+    
+    /* Optimisation des espacements généraux */
+    #content main {
+        padding: 25px 15px;
+    }
+}
+
+/* Améliorations pour tablettes en mode portrait */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+    #content main .table-data {
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    #content main .table-data .order,
+    #content main .table-data .todo {
+        width: 100%;
+    }
+    
+    #content main .box-info {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    #content main .table-data .order table {
+        min-width: 500px;
+        overflow-x: auto;
+    }
+}
+
+/* Améliorations pour très petits écrans */
+@media screen and (max-width: 375px) {
+    #content main {
+        padding: 20px 12px;
+    }
+    
+    #content main .head-title .left h1 {
+        font-size: 22px;
+    }
+    
+    #content main .box-info li {
+        padding: 15px 12px;
+    }
+    
+    #content main .box-info li .bx {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    
+    #content main .box-info li .text h3 {
+        font-size: 20px;
+    }
+    
+    #content main .box-info li .text p {
+        font-size: 12px;
+    }
+    
+    #content main .table-data .order table th,
+    #content main .table-data .order table td {
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+    
+    #content main .table-data .order table tr td:first-child {
+        padding-left: 8px;
+    }
+}
+
+/* Styles pour améliorer la lisibilité mobile */
+@media screen and (max-width: 576px) {
+    /* Amélioration des contrastes et lisibilité */
+    #content main .table-data .order table {
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    #content main .table-data .todo .todo-list li.not-completed {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        border-left-color: #fd7238;
+    }
+    
+    #content main .table-data .todo .todo-list li.completed {
+        background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+        border-left-color: #3c91e6;
+    }
+    
+    /* Animation smooth pour les interactions */
+    #content main .box-info li,
+    #content main .table-data > div,
+    #content main .table-data .todo .todo-list li {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    #content main .box-info li:active,
+    #content main .table-data > div:active {
+        transform: translateY(1px);
+        box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+    }
+}
