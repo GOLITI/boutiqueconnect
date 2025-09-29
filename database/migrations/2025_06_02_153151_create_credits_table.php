@@ -26,7 +26,7 @@ return new class extends Migration
             // Clés étrangères
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('customer_id')->references('id')->on('customers')->onDelete('cascade');
-            $table->foreign('sale_id')->references('id')->on('sales')->onDelete('set null');
+            // Note: la contrainte pour sale_id sera ajoutée après la création de la table sales
         });
     }
 

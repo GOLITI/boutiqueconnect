@@ -1,0 +1,102 @@
+version: '3.8'
+
+services:
+  # Application Laravel
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: boutiqueconnect_app
+    restart: unless-stopped
+    working_dir: /var/www
+    ports:
+      - "9001:9001"
+    volumes:
+      - ./:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - boutiqueconnect
+    depends_on:
+      - db
+      - redis
+
+  # Serveur Web Nginx
+  webserver:
+    image: nginx:alpine
+    container_name: boutiqueconnect_webserver
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./:/var/www
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - boutiqueconnect
+    depends_on:
+      - app
+
+  # Base de données MySQL
+  db:
+    image: mysql:8.0
+    container_name: boutiqueconnect_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: boutiqueconnect
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_PASSWORD: secret
+      MYSQL_USER: boutiqueconnect
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - boutiqueconnect
+
+  # Redis pour le cache
+  redis:
+    image: redis:7-alpine
+    container_name: boutiqueconnect_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - boutiqueconnect
+
+  # Mailhog pour les emails de développement
+  mailhog:
+    image: mailhog/mailhog
+    container_name: boutiqueconnect_mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - boutiqueconnect
+
+  # PhpMyAdmin pour la gestion de la base de données
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: boutiqueconnect_phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: secret
+    ports:
+      - "8090:80"
+    networks:
+      - boutiqueconnect
+    depends_on:
+      - db
+
+# Réseaux
+networks:
+  boutiqueconnect:
+    driver: bridge
+
+# Volumes persistants
+volumes:
+  dbdata:
+    driver: local

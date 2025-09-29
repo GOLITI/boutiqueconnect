@@ -1,0 +1,61 @@
+# Git et versioning
+.git
+.gitignore
+.gitattributes
+README.md
+CHANGELOG.md
+
+# Documentation
+*.md
+docs/
+
+# Environnements
+.env
+.env.*
+!.env.example
+!.env.docker
+
+# Dépendances (seront installées dans le container)
+vendor/
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Fichiers de cache et logs
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*
+!storage/logs/.gitkeep
+!storage/framework/cache/.gitkeep
+!storage/framework/sessions/.gitkeep
+!storage/framework/views/.gitkeep
+!bootstrap/cache/.gitkeep
+
+# Tests et développement
+tests/
+phpunit.xml
+.phpunit.result.cache
+coverage.xml
+
+# IDE et éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Déploiement
+scripts/
+docker-compose.yml
+Dockerfile*
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.log

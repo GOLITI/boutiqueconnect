@@ -1,0 +1,167 @@
+version: '3.8'
+
+# 🔧 VERSION OPTIMISÉE - ÉCONOMIE DE RESSOURCES
+# Utilisation: docker-compose -f docker-compose.lite.yml up -d
+# Économie: ~1GB d'espace disque, ~200MB de RAM
+
+services:
+  # Application Laravel (optimisée)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: boutiqueconnect_app_lite
+    restart: unless-stopped
+    working_dir: /var/www
+    ports:
+      - "9001:9001"
+    volumes:
+      - ./:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - boutiqueconnect_lite
+    depends_on:
+      - db
+    # Limitation des ressources
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: '0.5'
+
+  # Base de données MariaDB (plus légère que MySQL)
+  db:
+    image: mariadb:10.11-alpine
+    container_name: boutiqueconnect_db_lite
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: boutiqueconnect
+      MARIADB_ROOT_PASSWORD: secret
+      MARIADB_PASSWORD: secret
+      MARIADB_USER: boutiqueconnect
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data_lite:/var/lib/mysql
+    networks:
+      - boutiqueconnect_lite
+    # Configuration optimisée pour MariaDB
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --max-connections=50
+      --innodb-buffer-pool-size=64M
+      --innodb-log-file-size=32M
+      --max-allowed-packet=32M
+    # Limitation des ressources
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.5'
+
+  # Serveur Web Nginx (Alpine - très léger)
+  webserver:
+    image: nginx:alpine
+    container_name: boutiqueconnect_webserver_lite
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - boutiqueconnect_lite
+    depends_on:
+      - app
+    # Limitation des ressources
+    deploy:
+      resources:
+        limits:
+          memory: 32M
+          cpus: '0.2'
+
+  # Redis Cache (Alpine - très léger)
+  redis:
+    image: redis:7-alpine
+    container_name: boutiqueconnect_redis_lite
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - boutiqueconnect_lite
+    # Configuration optimisée Redis
+    command: >
+      redis-server
+      --maxmemory 64mb
+      --maxmemory-policy allkeys-lru
+      --save ""
+    # Limitation des ressources
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+          cpus: '0.2'
+
+  # 📝 PhpMyAdmin DÉSACTIVÉ par défaut (économie: ~580MB)
+  # Décommentez si nécessaire pour administration DB
+  # phpmyadmin:
+  #   image: phpmyadmin/phpmyadmin
+  #   container_name: boutiqueconnect_phpmyadmin_lite
+  #   restart: unless-stopped
+  #   environment:
+  #     PMA_HOST: db
+  #     PMA_PORT: 3306
+  #     PMA_ARBITRARY: 1
+  #   ports:
+  #     - "8090:80"
+  #   depends_on:
+  #     - db
+  #   networks:
+  #     - boutiqueconnect_lite
+
+  # 📧 MailHog DÉSACTIVÉ par défaut (économie: ~400MB)
+  # Décommentez si nécessaire pour tests email
+  # mailhog:
+  #   image: mailhog/mailhog:latest
+  #   container_name: boutiqueconnect_mailhog_lite
+  #   restart: unless-stopped
+  #   ports:
+  #     - "1025:1025"
+  #     - "8025:8025"
+  #   networks:
+  #     - boutiqueconnect_lite
+
+# Volumes
+volumes:
+  db_data_lite:
+    driver: local
+
+# Réseau
+networks:
+  boutiqueconnect_lite:
+    driver: bridge
+
+# 📊 RESSOURCES ESTIMÉES (Version Lite)
+# ═══════════════════════════════════════════
+# RAM Total: ~300MB (vs 500MB version complète)
+# Espace Disque: ~1.5GB (vs 3GB version complète)
+# Services: 4 actifs (vs 6 version complète)
+# 
+# 🎯 SERVICES INCLUS
+# ✅ Application Laravel (PHP 8.2)
+# ✅ MariaDB Alpine (350MB vs 780MB MySQL)
+# ✅ Nginx Alpine (52MB)
+# ✅ Redis Alpine (41MB)
+# 
+# 🚫 SERVICES EXCLUS (Réactivables si besoin)
+# ❌ PhpMyAdmin (-580MB)
+# ❌ MailHog (-400MB)
+# 
+# 🔧 ACTIVATION DES SERVICES OPTIONNELS
+# Pour réactiver PhpMyAdmin:
+# docker-compose -f docker-compose.lite.yml up -d phpmyadmin
+# 
+# Pour réactiver MailHog:
+# docker-compose -f docker-compose.lite.yml up -d mailhog

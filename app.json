@@ -1,0 +1,82 @@
+{
+    "name": "boutiqueconnect-ci",
+    "description": "Application de gestion de boutique - BoutiqueConnect CI",
+    "keywords": ["laravel", "php", "boutique", "commerce", "côte d'ivoire"],
+    "website": "https://github.com/GOLITI/boutiqueconnect",
+    "repository": "https://github.com/GOLITI/boutiqueconnect",
+    "logo": "https://via.placeholder.com/128x128/007bff/ffffff?text=BC",
+    "success_url": "/",
+    "stack": "heroku-22",
+    "formation": {
+        "web": {
+            "quantity": 1,
+            "size": "basic"
+        }
+    },
+    "addons": [
+        {
+            "plan": "heroku-postgresql:essential-0"
+        },
+        {
+            "plan": "heroku-redis:mini",
+            "options": {}
+        }
+    ],
+    "buildpacks": [
+        {
+            "url": "heroku/nodejs"
+        },
+        {
+            "url": "heroku/php"
+        }
+    ],
+    "env": {
+        "APP_NAME": {
+            "description": "Le nom de votre application",
+            "value": "BoutiqueConnect CI"
+        },
+        "APP_ENV": {
+            "description": "L'environnement de l'application",
+            "value": "production"
+        },
+        "APP_DEBUG": {
+            "description": "Mode debug (false pour production)",
+            "value": "false"
+        },
+        "APP_KEY": {
+            "description": "Clé de chiffrement Laravel",
+            "generator": "secret"
+        },
+        "LOG_CHANNEL": {
+            "description": "Canal de log pour Heroku",
+            "value": "errorlog"
+        },
+        "DB_CONNECTION": {
+            "description": "Type de base de données",
+            "value": "pgsql"
+        }
+    },
+    "scripts": {
+        "postdeploy": [
+            "php artisan migrate --force",
+            "php artisan config:cache",
+            "php artisan route:cache",
+            "php artisan view:cache",
+            "php artisan storage:link"
+        ]
+    },
+    "environments": {
+        "test": {
+            "addons": [
+                "heroku-postgresql:essential-0"
+            ],
+            "env": {
+                "APP_ENV": "testing",
+                "APP_DEBUG": "true"
+            },
+            "scripts": {
+                "test": "php artisan test"
+            }
+        }
+    }
+}

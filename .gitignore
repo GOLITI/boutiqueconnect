@@ -1,26 +1,58 @@
+# Application Laravel
 *.log
 .DS_Store
 .env
 .env.backup
 .env.production
+.env.docker
+.env.local
+.env.testing
 .phpactor.json
 .phpunit.result.cache
+
+# IDE
 /.fleet
 /.idea
 /.nova
 /.phpunit.cache
 /.vscode
 /.zed
-/auth.json
+
+# Dependencies
 /node_modules
+/vendor
+/auth.json
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# Build & Storage
 /public/build
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
-/vendor
-Homestead.json
-Homestead.yaml
-npm-debug.log
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*.php
+
+# Docker
+docker-compose.override.yml
+.docker/
+*.tar.gz
+
+# Deployment
+/scripts/deploy/*.log
+/scripts/*.tmp
+
+# OS
 Thumbs.db
-yarn-error.log
+.DS_Store
+
+# Temporary files
+*.tmp
+*.backup
+*~
